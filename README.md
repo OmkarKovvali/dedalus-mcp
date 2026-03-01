@@ -1,10 +1,11 @@
 # dedalus-mcp
 
-Minimal Dedalus-compatible MCP server.
+Minimal Dedalus-compatible MCP HTTP server.
 
-## Files required by Dedalus
-- `main.py` (entrypoint)
-- `pyproject.toml` (dependencies)
+## What it does
+- Exposes MCP endpoint at `/mcp`
+- Supports `initialize`, `tools/list`, `tools/call`
+- Includes one tool: `ping`
 
 ## Local run
 ```bash
@@ -15,13 +16,9 @@ pip install -e .
 python main.py
 ```
 
-## Deploy to Dedalus (fastest path)
-1. Push this repo to GitHub.
-2. Open `https://www.dedaluslabs.ai` -> Dashboard.
-3. Click `Add Server`.
-4. Select the GitHub repo.
-5. Set env vars (if needed), then click `Deploy`.
-6. Optional: click `Publish` to list on marketplace.
-
-## Important
-Set your deployment slug to `dedalus-mcp` so it matches `MCPServer("dedalus-mcp")` in `main.py`.
+## Quick test
+```bash
+curl -s http://localhost:8080/mcp \
+  -H 'content-type: application/json' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{}}'
+```
